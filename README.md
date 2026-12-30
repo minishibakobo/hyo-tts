@@ -113,7 +113,7 @@ rake -T          # ほかにできること
 
 `mio-nn` は、学習のたびに少し違う声になります。
 
-試したことと測った結果は [eval/notes.md](eval/notes.md) にあります。東北大の声など、途中で作ったほかの声は git の履歴に残っています。
+試したことと測った結果は [eval/notes.md](eval/notes.md) にあります。
 
 ## 基にしたもの
 
@@ -128,7 +128,7 @@ mio は、声の質を文章で指定して作られた合成の声です。次�
 
 `mio-hyo` の、波形の表を決定木で引いて声にする考え方は、[Koyori-TTS Zero](https://github.com/yossy79/Koyori-TTS-Zero) (yossy79 さん) の設計資料から学びました。コードと声は使っていません。データをさらに縮める工夫は awa-tts から学びました。
 
-読みとアクセント付けには [Open JTalk](https://open-jtalk.sourceforge.net/) を使いました。途中の声では、東北大学 伊藤・能勢研究室の [HTS voice tohoku-f01](https://github.com/icn-lab/htsvoice-tohoku-f01) と、音の分析の [WORLD](https://github.com/mmorise/World) (mmorise さん) にも助けられました。使ったものの一覧は [voices/SOURCES.md](voices/SOURCES.md) です。
+読みとアクセント付けには [Open JTalk](https://open-jtalk.sourceforge.net/) を使いました。使ったものの一覧は [voices/SOURCES.md](voices/SOURCES.md) です。
 
 ## ライセンス
 
