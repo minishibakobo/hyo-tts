@@ -1,6 +1,6 @@
 /* マイコンや mrbgem から呼ぶための小さな入り口。malloc も標準入出力も使わない。
    声は rom.sh が作る形 (算術符号を戻したもの) を ROM に置いて、そのまま読む。
-   使い方: speak.c を一緒にコンパイルし、声は voices/mio.h を include する。ほかの声は sh src/rom.sh voices/名前.hyo で作る。
+   使い方: speak.c を一緒にコンパイルし、声は voices/mio-hyo.h を include する。
 
      static uint32_t work[HYO_SPEAK_WORDS];           使うメモリはこれと、呼び出し中のスタックだけ
      hyo_speak_open(work, voice, voice_size);         最初に 1 回

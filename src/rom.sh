@@ -3,7 +3,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 v=$1
-name=$(basename "$v" .hyo)
+name=$(basename "$v")
+name=${name%.*}
 mkdir -p build
 cc -O2 -o build/rom src/rom.c
 build/rom "$v" "build/$name"
