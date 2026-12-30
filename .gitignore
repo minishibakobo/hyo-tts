@@ -4,3 +4,4 @@
 !/examples/m-mio-net-5297.wav
 /voices/*.h
 !/voices/m-mio-net-5297.h
+!examples/*.wav
