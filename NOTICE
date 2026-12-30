@@ -17,6 +17,7 @@ CC BY 4.0、無保証 (LICENSES/CC-BY-4.0.txt、https://creativecommons.org/lice
 
 - kome-tts (Apache License 2.0) https://github.com/satoru-net/kome-tts
   変更: 声のモデルの出力を集計して、決定木と短い波形の表と、小さなニューラルネットに作り替えました。
+  mio-tiny は、声のモデルの出力を手本に、別の小さなニューラルネットを学習しました。
 - mame-tts, Copyright 2026 shunmoridev (Apache License 2.0) https://github.com/shunmoridev/mame-tts
   kome-tts の声のモデルの形の元です。
 - chibi-tts, Copyright 2026 Sakasegawa (Apache License 2.0) https://github.com/simulacra-inc/chibi-tts
@@ -26,6 +27,8 @@ CC BY 4.0、無保証 (LICENSES/CC-BY-4.0.txt、https://creativecommons.org/lice
 - Irodori-TTS v4.1-Small と Semantic-DACVAE-Japanese-32dim by Aratako (MIT License)
   https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small
   chibi-tts が学習した合成音声の元です。
+- awa-tts, Copyright 2026 awa-tts contributors (Apache License 2.0) https://github.com/sizumita/awa-tts
+  mio-tiny の声の形と学習のしかたの元です。
 
 ----------------------------------------------------------------------
 3. コードと文

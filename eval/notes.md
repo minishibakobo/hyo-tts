@@ -2,7 +2,7 @@
 
 `voices/` の声ができるまでに試したことと、測った値の記録です。上から、awa-tts との比べ、効いた工夫と効かなかった工夫、聞き取りやすさの直し、仕組みの順に並びます。
 
-- この repo に入っている声は、`voices/` の 5 つです。標準は `mio`、もっと小さい声の勧めは `tohoku-small` です。作っていた時の記号は、`mio` が m-mio-net-5297、`mio-table` が h-mio-5k-wide、`tohoku` が j-tohoku-5k-wide、`tohoku-small` が i-tohoku-2k-low-off、`tohoku-tiny` が 2k-tohoku でした。
+- この repo に入っている声は、`voices/` の 6 つです。標準は `mio`、約 2 KB の声は `mio-tiny` (awa-tts で鳴らす) と `tohoku-tiny`、その少し上が `tohoku-small` です。作っていた時の記号は、`mio` が m-mio-net-5297、`mio-table` が h-mio-5k-wide、`tohoku` が j-tohoku-5k-wide、`tohoku-small` が i-tohoku-2k-low-off、`tohoku-tiny` が 2k-tohoku でした。
 - 「合成の声」は kome-tts の mio、「東北大の声」は tohoku-f01 です。「作者」は、この repo の作者です。
 - 数字は、書いた時の版で測りました。後で直した所は、その節に書いてあります。
 - `examples/` の見本の音は、比べやすいように、鳴っている所の平均の大きさをそろえてあります。
@@ -471,7 +471,7 @@ bundle exec ruby eval/measure.rb -n 160 teacher voices/tohoku-tiny.hyo
 
 ## 約 2 KB の声 (tiny) を Mac の GPU で学習する
 
-`train/tiny/` は、awa-tts と同じ形の声を、kome-tts の mio を教師にして Torobi で学習します。できた声はこの repo に入れていません。
+`train/tiny/` は、awa-tts と同じ形の声を、kome-tts の mio を教師にして Torobi で学習します。1 回目の声が、同梱の `mio-tiny` です。
 M1 Max で 3 回学習した値です。学習に使っていない文で、教師と比べています。`rake` は、道具の取得が済んだ所から、mio と音まで全部で約 4 分でした。
 
 | 学習 | 有声の音色のずれ | 高さのずれ | 大きさ |
