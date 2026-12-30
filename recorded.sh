@@ -1,5 +1,5 @@
 #!/bin/sh
-# 元の録音まで条件をたどれる声から作る。先に sh tools/build.sh と、聞き取りの道具 (README) が要る
+# 元の録音まで条件をたどれる声から作る。先に sh tools/build.sh と、聞き取りの道具 (docs/notes.md) が要る
 set -eu
 cd "$(dirname "$0")"
 sh fetch.sh tohoku librivox

@@ -1,6 +1,6 @@
 # 出どころと条件
 
-2026-12-28 に、下の各 repo、モデルカード、配布ページの原文を読んで確かめました。GitHub にあるもの (kome-tts、chibi-tts、mame-tts、tiny-voca、tohoku-f01、Koyori-TTS Zero、Irodori-TTS のコード) は、2026-12-30 にその日の版の LICENSE、NOTICE、README をもう一度読みました。法律の助言ではありません。
+2026-12-28 に、下の各 repo、モデルカード、配布ページの原文を読んで確かめました。GitHub にあるもの (kome-tts、chibi-tts、mame-tts、tiny-voca、tohoku-f01、Koyori-TTS Zero、Irodori-TTS のコード) は、2026-12-30 にその日の版の LICENSE、NOTICE、README をもう一度読みました。Irodori-TTS v4.1-Small と Semantic-DACVAE-Japanese-32dim のモデルカードも、同じ日に読み直しました。法律の助言ではありません。
 
 ## 教師の声 3 つを、録音の元までたどる
 
@@ -21,7 +21,7 @@
 | [ITA コーパス](https://github.com/mmorise/ita-corpus)の朗読を集めた ITA-Corpus-Rion (50 人) | 2026-10-28 に、CC BY 4.0 から独自の条件に変わった。今の条件は音声合成に使うことと、配り直すことを認めていない |
 | JSUT、JVS | 商用に使うには別の許可が要る |
 | [Common Voice](https://commonvoice.mozilla.org/) の日本語 | CC0 だが、何千人もの声が混ざり、1 人の声にならない。配布ページの中身は確かめられなかった |
-| [FM44 コーパス](https://github.com/f-matano44/FM44-corpus) (CC BY 4.0、男性 1 人が自分で録ったもの) | 条件は合う。録った本人が自分で条件を付けているので、LibriVox と同じく本人の意思までたどれる。音は Zenodo にあり、まだ取っていない。次に試すならこれ |
+| [FM44 コーパス](https://github.com/f-matano44/FM44-corpus) (CC BY 4.0、男性 1 人が自分で録ったもの) | 条件は合う。録った本人が自分で条件を付けているので、LibriVox と同じく本人の意思までたどれる。音は Zenodo にあり、取っていない。2026-12-28 に読んだ repo が 2026-12-30 には開けなかったので、使う前に条件をもう一度確かめる |
 
 ### LibriVox をもっと使うには
 
@@ -68,5 +68,20 @@ mame-tts と kome-tts の README も、1 段目の録音の内訳が公開され
 
 ## 確かめられていないこと
 
-- Irodori-TTS が学習に使った録音の内訳と、その声の人の同意。
+- Irodori-TTS が学習に使った録音の内訳と、その声の人の同意。下に、探した所を書きます。
 - tohoku-f01 の声の人の同意。大学の研究室が CC BY 4.0 で配っている事実から推し量っているだけです。
+
+### Irodori-TTS の学習に使った録音を探した所
+
+どこにも、データの名前、集め方、声の人の同意は書かれていませんでした。
+
+| 探した所 | 書かれていたこと |
+| --- | --- |
+| [v4.1-Small のモデルカード](https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small) (2026-12-30) | 条件は MIT。学習に使った録音の説明は無い。評価に使った JSUT は学習に入れていない |
+| [Semantic-DACVAE-Japanese-32dim のモデルカード](https://huggingface.co/Aratako/Semantic-DACVAE-Japanese-32dim) (2026-12-30) | 条件は MIT。「日本語の音声データ集で学習した」とだけある |
+| [v5 の技術報告](https://arxiv.org/abs/2612.20156) (2026-12-12 の版) | 日本語 約 96,000 時間と英語 約 27,000 時間の「internal collection」。v5 の話で、v4.1 の量は書かれていない |
+| 作者の repo の [issue 58](https://github.com/Aratako/Irodori-TTS/issues/58) と [issue 71](https://github.com/Aratako/Irodori-TTS/issues/71) (2026-12-30) | 利用者が出どころと同意を尋ねている。作者の返事は無い |
+| 同じ repo の [issue 32](https://github.com/Aratako/Irodori-TTS/issues/32) (v3 の話) | 作者の返事: 条件と倫理上の制限を守れば、商用にも使ってよい。録音の話は出ていない |
+| 記事と解説の検索 (2026-12-30) | 作者が録音の出どころを書いた記事は見つからなかった |
+
+Semantic-DACVAE の元の [facebook/dacvae-watermarked](https://huggingface.co/facebook/dacvae-watermarked) は、カードの札が Apache-2.0、本文が「SAM License」で食い違い、本文が指す LICENSE のファイルもありません (2026-12-30)。コードの [repo](https://github.com/facebookresearch/dacvae) は Apache-2.0 です (2026-12-30)。どちらのコードも重みも、この repo には入っていません。

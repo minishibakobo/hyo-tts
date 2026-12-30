@@ -22,7 +22,7 @@ one = lambda do |kana|
   o, dur = r[:o], r[:dur]
   v, n = Teacher.spectra(o, HZ_V, HZ_N)
   hz = Numo::NMath.exp(o[true, 0]) * 200
-  # パルス 1 つ、雑音の粒 1 つあたりの大きさに直す (README の「大きさの換算」)
+  # パルス 1 つ、雑音の粒 1 つあたりの大きさに直す (docs/notes.md の「大きさの換算」)
   v += Math.log(SR / 2 * Math.sqrt(2 / (0.47 * 24_000))) - Numo::NMath.log(hz).reshape(o.shape[0], 1) * 0.5
   n += 0.5 * Math.log(HISS * 8_000 / 12_000.0)
   Cut.units(seq, dur, v, n, o[true, 0])
