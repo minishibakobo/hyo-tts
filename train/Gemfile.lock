@@ -11,7 +11,7 @@ DEPENDENCIES
   numo-narray-alt (~> 0.12.1)
 
 CHECKSUMS
-  numo-narray-alt (0.12.1)
+  numo-narray-alt (0.12.1) sha256=1b22591280b6ea9f24744855755c88dce472d4f66edcbea70417319fe178e508
 
 BUNDLED WITH
   4.1.4
