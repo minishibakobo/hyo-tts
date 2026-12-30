@@ -73,15 +73,17 @@ clone した [examples/browser/index.html](examples/browser/index.html) をダ�
 
 ## 声を作る
 
+Ruby 4.1 と C のコンパイラーで、mio の声を、基にした kome-tts の声から作り直せます。
+
 ```sh
 cd train
-rake -T          # できることの一覧
-rake voice:mio   # mio の声を、教師に読ませる所から作り直す
+rake voice:mio   # build/voices/ にできる
+rake -T          # ほかにできること
 ```
 
-`rake` だけなら、約 2 KB の声 (tiny) と、聴くための WAV まで作ります。tiny を作れるのは Apple Silicon の Mac だけで、学習は GPU でします。できた物は `build/` に入り、同梱の声は書き換えません。tiny は [awa-tts](https://github.com/sizumita/awa-tts) と同じ形の声で、このリポジトリの `player` では鳴らせません。Ruby 4.1 と、tiny には Rust が要ります。
+`rake voice:tiny` は、ニューラルネットだけで話す約 2 KB の声を、Apple Silicon の Mac の GPU で学習する例です。上の 5 つの声とは方式が違い、[awa-tts](https://github.com/sizumita/awa-tts) と同じ形なので、鳴らすには awa-tts を使います。
 
-プログラムは [train/](train)、試したことと測った結果は [eval/notes.md](eval/notes.md) にあります。
+試したことと測った結果は [eval/notes.md](eval/notes.md) にあります。
 
 ## 基にしたもの
 
@@ -94,7 +96,9 @@ mio は、声の質を文章で指定して作られた合成の声です。次�
 
 東北大の声は、東北大学 伊藤・能勢研究室の [HTS voice tohoku-f01](https://github.com/icn-lab/htsvoice-tohoku-f01) を、同じやり方で表と決定木に置き換えたものです。
 
-波形の表を決定木で引いて声にする考え方は、[Koyori-TTS Zero](https://github.com/yossy79/Koyori-TTS-Zero) (yossy79 さん) の設計資料から学びました。コードと声は使っていません。データをさらに縮める工夫は [awa-tts](https://github.com/sizumita/awa-tts) (sizumita さん) から学びました。tiny の声の形と学習のしかたも awa-tts のものです。学習には [Torobi](https://github.com/takahashim/torobi) (takahashim さん) と [MLX](https://github.com/ml-explore/mlx) (Apple) を使います。
+波形の表を決定木で引いて声にする考え方は、[Koyori-TTS Zero](https://github.com/yossy79/Koyori-TTS-Zero) (yossy79 さん) の設計資料から学びました。コードと声は使っていません。データをさらに縮める工夫は [awa-tts](https://github.com/sizumita/awa-tts) (sizumita さん) から学びました。
+
+`voice:tiny` の声は、形も学習のしかたも awa-tts のものです。学習は [Torobi](https://github.com/takahashim/torobi) (takahashim さん) と [MLX](https://github.com/ml-explore/mlx) (Apple) でします。
 
 声を作る時に、読みとアクセント付けには [Open JTalk](https://open-jtalk.sourceforge.net/)、東北大の声の分析には [WORLD](https://github.com/mmorise/World) を使いました。使ったものの一覧は [voices/SOURCES.md](voices/SOURCES.md) です。
 

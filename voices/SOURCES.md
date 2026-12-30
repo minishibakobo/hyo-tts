@@ -40,7 +40,7 @@ Semantic-DACVAE の元の [facebook/dacvae-watermarked](https://huggingface.co/f
 | [Julius](https://github.com/julius-speech/julius) 1604011 | BSD 3 条項 | 音素の境目探し |
 | [segmentation-kit](https://github.com/julius-speech/segmentation-kit) e0e8bba | MIT | 音素の境目探し |
 | [numo-narray-alt](https://github.com/yoshoku/numo-narray-alt) 0.12.1 | BSD 3 条項 | 計算 |
-| [awa-tts-esp32](https://github.com/kyoro/awa-tts-esp32) 9cce758 の例文 `tools/lines.txt`、`tools/kana.txt` | Apache-2.0 | tiny の声の学習で読ませる文。読みは直した |
+| [awa-tts-esp32](https://github.com/kyoro/awa-tts-esp32) 9cce758 の例文 `tools/lines.txt`、`tools/kana.txt` | Apache-2.0 | tiny の声の学習で読ませる文の多く。読みと言葉を直した。残りは、あいさつや早口言葉などのありふれた短い文 |
 | [Torobi](https://github.com/takahashim/torobi) 0.2.1 | MIT | tiny の声の学習。取ってきて手元で組む |
 | [MLX](https://github.com/ml-explore/mlx) 0.32.4、mlx-c | MIT | Torobi の中の計算 |
 | [reazonspeech-k2-v2](https://huggingface.co/reazon-research/reazonspeech-k2-v2) と [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Apache-2.0 | 聞き取りの採点 |

@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# K2FN (awa-tts) と looped-cnn (mame-tts / kome-tts) を読む観察用コード。
+# K2FN (awa-tts) と looped-cnn (mame-tts / kome-tts) の声を読んで計算する。
 # 計算方法は awa-tts, mame-tts (いずれも Apache-2.0) に基づく。
 require "json"
 require "numo/narray"

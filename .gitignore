@@ -4,5 +4,4 @@
 !/examples/*.wav
 /voices/*.h
 !/voices/mio.h
-vendor/
 .bundle/

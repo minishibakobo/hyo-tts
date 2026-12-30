@@ -3,6 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 mkdir -p build/models
+[ $# -gt 0 ] || { echo "使い方: sh train/fetch.sh tohoku|librivox ..." >&2; exit 1; }
 for a in "$@"; do
   case $a in
   tohoku) # 東北大学 伊藤・能勢研究室の HTS 用の声 (CC BY 4.0)

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 # mio の声と、約 2 KB の声を、最初から作る。使い方: cd train && rake   (何があるかは rake -T)
-# できた物は build/ に置き、同梱の voices/ と examples/ は書き換えない。Ruby 4.1、C のコンパイラー、2 KB の声には Rust も要る。
+# できた物は build/ に置き、同梱の voices/ と examples/ は書き換えない。Ruby 4.1 と C のコンパイラーが要る。
+# 約 2 KB の声を作れるのは Apple Silicon の Mac だけで、Rust も要る。
 # もうある物は作り直さない。途中で止まっても、もう一度 rake すれば続きの段から進む。記録は build/log/ に残る。
 # できた物は、別の名前で書き終えてから本当の名前に変える。書きかけを「できた」と見なさないため。
 BREW = "/opt/homebrew/opt/ruby/bin"
@@ -15,7 +16,7 @@ require "rbconfig"
 require "rubygems/package"
 
 ENV["PATH"] = "#{RbConfig::CONFIG["bindir"]}:#{ENV["PATH"]}"
-ENV["BUNDLE_PATH"] ||= "vendor/bundle"
+ENV["BUNDLE_PATH"] ||= File.expand_path("../build/bundle", __dir__)
 Dir.chdir(File.expand_path("..", __dir__))
 LOG = "build/log"
 TOROBI = "build/torobi"
@@ -54,9 +55,9 @@ end
 # --- 道具: Torobi を Ruby 4.1 で組む -----------------------------------------
 file "#{TOROBI}/torobi.gemspec" => "train/tiny/source/Gemfile" do
   step("torobi-fetch") do |log|
-    run(log, "bundle", "cache", "--no-install", dir: "train/tiny/source", gemfile: "train/tiny/source/Gemfile")
+    run(log, "env", "BUNDLE_CACHE_PATH=#{File.expand_path("build/gems")}", "bundle", "cache", "--no-install", dir: "train/tiny/source", gemfile: "train/tiny/source/Gemfile")
     finish(TOROBI) do |tmp|
-      package = Gem::Package.new("train/tiny/source/vendor/cache/torobi-0.2.1.gem")
+      package = Gem::Package.new("build/gems/torobi-0.2.1.gem")
       package.extract_files(tmp)
       # path で読む gem には gemspec が要る。拡張は下で組むので、extensions は書かない
       File.write("#{tmp}/torobi.gemspec", <<~SPEC)
