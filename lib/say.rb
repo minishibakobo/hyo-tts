@@ -6,6 +6,11 @@ require_relative "phones"
 # 声ファイルと読みを player に渡し、文ごとの標本 (16 kHz, -1..1) を返す
 module Say
   PLAYER = File.expand_path("../player", __dir__)
+  # player が無いか、C の元より古い時は作る
+  sources = %w[player.c hyo.h kana.h tune.h unpack.h].map { File.expand_path("../#{_1}", __dir__) }
+  unless File.exist?(PLAYER) && sources.all? { File.mtime(_1) <= File.mtime(PLAYER) }
+    system("cc", "-O2", "-o", PLAYER, sources[0], exception: true)
+  end
 
   module_function
 

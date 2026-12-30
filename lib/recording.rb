@@ -14,7 +14,8 @@ module Recording
 
   module_function
 
-  def samples(path) = IO.popen(["sox", path, "-t", "raw", "-r", "16000", "-b", "16", "-e", "signed", "-c", "1", "-"], "rb", err: File::NULL, &:read)
+  # -R は、sox が最後の丸めに足す小さな雑音を毎回同じにする。付けないと、同じ録音から作り直すたびに声ファイルが少し変わる
+  def samples(path) = IO.popen(["sox", "-R", path, "-t", "raw", "-r", "16000", "-b", "16", "-e", "signed", "-c", "1", "-"], "rb", err: File::NULL, &:read)
 
   # [高さ, 声の有無, 周期成分, 息] を返す。式は、教師の「パルス 1 つ、雑音の粒 1 つあたりの大きさ」に WORLD のパワーを直すもの
   def analyze(pcm, low, high)
