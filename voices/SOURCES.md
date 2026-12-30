@@ -29,7 +29,7 @@ Semantic-DACVAE の元の [facebook/dacvae-watermarked](https://huggingface.co/f
 
 ## 作る時と測る時に使ったもの
 
-この repo に入っているのは、例文集の文と、Open JTalk で付けた読みだけです。
+この repo に入っているのは、chibi-tts と awa-tts-esp32 の例文と、その読みだけです。
 
 | もの | ライセンス | 使い道 |
 | --- | --- | --- |
@@ -40,12 +40,15 @@ Semantic-DACVAE の元の [facebook/dacvae-watermarked](https://huggingface.co/f
 | [Julius](https://github.com/julius-speech/julius) 1604011 | BSD 3 条項 | 音素の境目探し |
 | [segmentation-kit](https://github.com/julius-speech/segmentation-kit) e0e8bba | MIT | 音素の境目探し |
 | [numo-narray-alt](https://github.com/yoshoku/numo-narray-alt) 0.12.1 | BSD 3 条項 | 計算 |
+| [awa-tts-esp32](https://github.com/kyoro/awa-tts-esp32) 9cce758 の例文 `tools/lines.txt`、`tools/kana.txt` | Apache-2.0 | tiny の声の学習で読ませる文の多く。読みと言葉を直した。残りは、あいさつや早口言葉などのありふれた短い文 |
+| [Torobi](https://github.com/takahashim/torobi) 0.2.1 | MIT | tiny の声の学習。取ってきて手元で組む |
+| [MLX](https://github.com/ml-explore/mlx) 0.32.4、mlx-c | MIT | Torobi の中の計算 |
 | [reazonspeech-k2-v2](https://huggingface.co/reazon-research/reazonspeech-k2-v2) と [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Apache-2.0 | 聞き取りの採点 |
 | [awa-tts](https://github.com/sizumita/awa-tts) cb7086c | Apache-2.0 | 比べる相手 |
 
 ## 考え方を学んだもの
 
-コードやデータは使っていません。
+声を作るコードやデータには使っていません。awa-tts だけは、別に作る tiny の声で、形と学習のしかたを書き直して使っています ([NOTICE](../NOTICE))。
 
 - [Koyori-TTS Zero](https://github.com/yossy79/Koyori-TTS-Zero) の設計資料: 決定木で表を引き、周期の波形と息の波形を重ねる作り。
 - [awa-tts](https://github.com/sizumita/awa-tts) の README: 算術符号と、短く書ける値を選ぶこと。

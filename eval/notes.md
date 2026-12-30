@@ -445,9 +445,9 @@ CoreS3 (ESP32-S3、240 MHz) での見積もり:
 
 ## 作り直す
 
-mio の声は `sh train/mio.sh`、東北大の声は `sh train/tohoku.sh` で作り直します。`ruby test/speak.rb` は、マイコン用の入り口が `player` と同じ音を出すかを確かめます。
+mio の声は `cd train && rake voice:mio`、東北大の声は `sh train/tohoku.sh` で作り直します。`ruby test/speak.rb` は、マイコン用の入り口が `player` と同じ音を出すかを確かめます。
 
-聞き取りを測るには [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) と、その releases にある `sherpa-onnx-zipformer-ja-reazonspeech-2024-08-01`、`open_jtalk` が要ります。先に `sh train/fetch.sh` で教師の声を取ります。
+聞き取りを測るには [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) と、その releases にある `sherpa-onnx-zipformer-ja-reazonspeech-2024-08-01`、`open_jtalk` が要ります。先に `cd train && rake teacher` で教師の声を取ります。
 
 ```sh
 export BUNDLE_GEMFILE=$PWD/train/Gemfile
@@ -469,9 +469,22 @@ bundle exec ruby eval/measure.rb -n 160 teacher voices/tohoku-tiny.hyo
 
 `tohoku-tiny` は、もう 1 回作り直しても 4.4% でした。同梱の 3.1% は、良い方に振れた値と見ています。
 
+## 約 2 KB の声 (tiny) を Mac の GPU で学習する
+
+`train/tiny/` は、awa-tts と同じ形の声を、kome-tts の mio を教師にして Torobi で学習します。できた声はこの repo に入れていません。
+M1 Max で 3 回学習した値です。学習に使っていない文で、教師と比べています。`rake` は、道具の取得が済んだ所から、mio と音まで全部で約 4 分でした。
+
+| 学習 | 有声の音色のずれ | 高さのずれ | 大きさ |
+| --- | ---: | ---: | ---: |
+| 1 回目 | 4.70 dB | 106 セント | 2,036 |
+| 2 回目 | 4.86 dB | 112 セント | 2,046 |
+| 3 回目 | 4.95 dB | 107 セント | 2,042 |
+
+**直っていない所: 文と文の間の休みが消えることがあります。** Mac の 1 回目では、見本の 3 文目と 4 文目の間がほとんど空きませんでした。同じ教師データの作り方で Linux で学習した 2 つの声でも、教師なら 0.3〜0.4 秒空く 4 か所のうち、1 つは 2 か所、もう 1 つは 4 か所とも消えました。同じ形の awa-tts の本家の声では、4 か所とも残ります。だから声の形ではなく、学習のほうの問題です。学習の文に途中の休みが少ないためと見ていますが、直して確かめてはいません。
+
 ## まだ確かめていないこと
 
 - 東北大の声の直した版の、耳での聞こえ方。数字は全部、1 種類の音声認識の値です。文だと前後から言葉を補うので、人には聞き取りにくい音でも正解になりえます。
 - 1 語だけだと、だ行の子音は教師より弱く聞こえます (12 語中 1〜3 語。教師は 8 語)。葉ごとの平均で、破裂の短い音がなまるためと見ています。最初の形の 30 KB の版で測った値です。
-- Mac でのビルドと再生、マイコンの実機。動かしたのは Linux (x86-64、Ruby 4.1.0、clang 18) だけです。
+- Mac で作った音を耳で聴くことと、マイコンの実機。ビルド、`test/speak.rb`、`rake voice:mio` は Linux (x86-64) と Mac (Apple Silicon) で、`rake voice:tiny` は Mac だけで確かめました。
 

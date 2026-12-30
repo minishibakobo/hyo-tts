@@ -10,7 +10,8 @@ data, tree, *sizes = ARGV
 BITS = 6
 WIDE = 1.06 # 学習した抑揚は教師より 5〜10% 狭いので、その分を戻す
 FileUtils.mkdir_p("build/cache")
-FileUtils.mkdir_p("voices")
+OUT = ENV["OUT"] || "voices"
+FileUtils.mkdir_p(OUT)
 system("cc", "-O3", "-march=native", "-ffast-math", "-o", "build/cache/tune", "train/tune.c", "-lm", exception: true)
 
 # 学習用と、1 割の確かめ用に分けて書き出す
@@ -37,6 +38,6 @@ sizes.map { _1.split(/[=,]/) }.each do |name, h, e|
   net = "build/cache/#{name}-#{data}.net"
   system("build/cache/tune", "build/cache/tune-#{data}", h, e, BITS.to_s, "160", "1", net, "1", "0", "0.006", exception: true)
   body = Tune.pack(net, wide: WIDE)
-  File.binwrite("voices/#{name}.hyo", Tune.add(base, body))
-  puts "#{name}: 声のデータ #{File.size("voices/#{name}.hyo")} バイト (うち重み #{body.bytesize + 6})"
+  File.binwrite("#{OUT}/#{name}.hyo", Tune.add(base, body))
+  puts "#{name}: 声のデータ #{File.size("#{OUT}/#{name}.hyo")} バイト (うち重み #{body.bytesize + 6})"
 end

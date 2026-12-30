@@ -32,5 +32,11 @@ CC BY 4.0、無保証 (LICENSES/CC-BY-4.0.txt、https://creativecommons.org/lice
 
 - train/lib/teacher.rb: kome-tts、mame-tts、chibi-tts の計算を Ruby で書き直しました (Apache License 2.0)。
 - train/lib/phones.rb、src/kana.h: chibi-tts の音素の並びと無声化の規則を、Ruby と C で書き直しました (Apache License 2.0)。
+- train/tiny/ の k2fn.rb、net.rb、train.rb、tinyvoice.rb: awa-tts, Copyright 2026 awa-tts contributors (Apache License 2.0)
+  https://github.com/sizumita/awa-tts の声の形、丸め方、学習のしかたを、Ruby と Torobi で書き直しました。
+- train/tiny/ の tinyvoice.rb、vocoder.rb: kome-tts、mame-tts、chibi-tts、tiny-voca の声の読み方、計算、
+  音の作り方を Ruby で書き直しました (Apache License 2.0)。
+- train/tiny/sentences.txt: 多くは awa-tts-esp32, Copyright 2026 Kyosuke Inoue (Apache License 2.0) の例文を選び、読みと言葉を直しました。
+  https://github.com/kyoro/awa-tts-esp32 の tools/lines.txt と tools/kana.txt
 - train/readings.tsv: 文は chibi-tts の例文集 (CC0 1.0、LICENSES/CC0-1.0.txt)、読みとアクセントは
   Open JTalk と naist-jdic、UniDic-CSJ (BSD 3 条項) https://open-jtalk.sourceforge.net/ で付けました。

@@ -29,6 +29,7 @@ one = lambda do |kana|
 end
 
 units = Cut.spread(rows) { one.(_1[1]) }
-File.binwrite("build/units-#{name}.bin", Marshal.dump(units))
+File.binwrite("build/units-#{name}.part", Marshal.dump(units)) # 書きかけを、できた物と見なさないように
+File.rename("build/units-#{name}.part", "build/units-#{name}.bin")
 u = units.flatten(1)
 puts "#{units.size} 文、音素 #{u.size}、長さのある音素 #{u.count { _1[1].positive? }}、平均 #{(u.sum { _1[1] } * 256 / 24.0 / u.size).round} ms"
