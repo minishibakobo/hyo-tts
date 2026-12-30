@@ -1,6 +1,7 @@
 hyo-tts
 Copyright 2026 Toshiaki "bash" KOSHIBA
-Apache License 2.0 (LICENSE)。名前に tohoku が入る声ファイルと、それで作った音声だけは CC BY 4.0 です。
+Apache License 2.0 (LICENSE)。名前に tohoku が入る声ファイルと、それで作った音声だけは CC BY 4.0 です
+(examples/browser/files.js に入れた同じ声も)。
 
 ----------------------------------------------------------------------
 1. 名前に tohoku が入る声ファイルと音声
