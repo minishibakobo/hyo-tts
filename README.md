@@ -79,7 +79,7 @@ rake -T          # できることの一覧
 rake voice:mio   # mio の声を、教師に読ませる所から作り直す
 ```
 
-`rake` だけなら、約 2 KB の声 (tiny) と、聴くための WAV まで作ります。できた物は `build/` に入り、同梱の声は書き換えません。tiny は [awa-tts](https://github.com/sizumita/awa-tts) と同じ形の声で、このリポジトリの `player` では鳴らせません。Apple Silicon の Mac では GPU で学習します。Ruby 4.1 と、tiny には Rust が要ります。
+`rake` だけなら、約 2 KB の声 (tiny) と、聴くための WAV まで作ります。tiny を作れるのは Apple Silicon の Mac だけで、学習は GPU でします。できた物は `build/` に入り、同梱の声は書き換えません。tiny は [awa-tts](https://github.com/sizumita/awa-tts) と同じ形の声で、このリポジトリの `player` では鳴らせません。Ruby 4.1 と、tiny には Rust が要ります。
 
 プログラムは [train/](train)、試したことと測った結果は [eval/notes.md](eval/notes.md) にあります。
 
