@@ -14,7 +14,7 @@ if WHOLES[size]
   base = load.("base")
   stop = %i[tone time pitch].to_h { |t| [t, base.trees[t].log.first(opt[t] - 1).min] }
 end
-FileUtils.mkdir_p("voices")
+FileUtils.mkdir_p(ENV["OUT"] || "voices")
 puts "版\t詰める前\t詰めた後\t葉 音色/長さ/高さ\t内訳"
 names.each do |n|
   v = load.(opt[:keen] ? "#{n}-plain" : n)

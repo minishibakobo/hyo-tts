@@ -1,0 +1,17 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    torobi (0.2.1)
+
+PLATFORMS
+  arm64-darwin-27
+  ruby
+
+DEPENDENCIES
+  torobi (= 0.2.1)
+
+CHECKSUMS
+  torobi (0.2.1) sha256=6f65c548c1f90040794fd16561777162df8649da72dbd853f06e982ef8104aeb
+
+BUNDLED WITH
+  4.1.4

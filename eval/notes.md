@@ -445,9 +445,9 @@ CoreS3 (ESP32-S3、240 MHz) での見積もり:
 
 ## 作り直す
 
-mio の声は `sh train/mio.sh`、東北大の声は `sh train/tohoku.sh` で作り直します。`ruby test/speak.rb` は、マイコン用の入り口が `player` と同じ音を出すかを確かめます。
+mio の声は `cd train && rake voice:mio`、東北大の声は `sh train/tohoku.sh` で作り直します。`ruby test/speak.rb` は、マイコン用の入り口が `player` と同じ音を出すかを確かめます。
 
-聞き取りを測るには [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) と、その releases にある `sherpa-onnx-zipformer-ja-reazonspeech-2024-08-01`、`open_jtalk` が要ります。先に `sh train/fetch.sh` で教師の声を取ります。
+聞き取りを測るには [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) と、その releases にある `sherpa-onnx-zipformer-ja-reazonspeech-2024-08-01`、`open_jtalk` が要ります。先に `cd train && rake teacher` で教師の声を取ります。
 
 ```sh
 export BUNDLE_GEMFILE=$PWD/train/Gemfile
@@ -473,5 +473,5 @@ bundle exec ruby eval/measure.rb -n 160 teacher voices/tohoku-tiny.hyo
 
 - 東北大の声の直した版の、耳での聞こえ方。数字は全部、1 種類の音声認識の値です。文だと前後から言葉を補うので、人には聞き取りにくい音でも正解になりえます。
 - 1 語だけだと、だ行の子音は教師より弱く聞こえます (12 語中 1〜3 語。教師は 8 語)。葉ごとの平均で、破裂の短い音がなまるためと見ています。最初の形の 30 KB の版で測った値です。
-- Mac でのビルドと再生、マイコンの実機。動かしたのは Linux (x86-64、Ruby 4.1.0、clang 18) だけです。
+- Mac の音を耳で聴くことと、マイコンの実機。ビルドと `test/speak.rb` は Linux (x86-64) と Mac (Apple Silicon) で、`train/Rakefile` は Mac だけで確かめました。
 

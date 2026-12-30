@@ -12,6 +12,7 @@ ARGV.each do |a|
   t = Time.now
   data ||= File.exist?("build/units-#{name}.bin") ? name : "base"
   v = Voice.train("build/units-#{data}.bin", rules:, blind:, tone: (ENV["LEAVES"] || 1800).to_i, time: 250, pitch: 250, power: 0.5, first: ENV["SENTENCES"]&.to_i, split: ENV["SPLIT"] == "1")
-  File.binwrite("build/trees/#{name}.trees", Marshal.dump(v))
+  File.binwrite("build/trees/#{name}.part", Marshal.dump(v)) # 書きかけを、できた物と見なさないように
+  File.rename("build/trees/#{name}.part", "build/trees/#{name}.trees")
   puts "#{name}: #{(Time.now - t).round} 秒"
 end

@@ -1,15 +1,10 @@
 #!/bin/sh
-# 教師の声を、決めた版から取る。使い方: sh train/fetch.sh [kome] [tohoku] [librivox]   何も付けなければ kome だけ
+# mio 以外の声の材料を、決めた版から取る。使い方: sh train/fetch.sh tohoku|librivox ...   (mio の教師は rake teacher)
 set -eu
 cd "$(dirname "$0")/.."
 mkdir -p build/models
-[ $# -gt 0 ] || set -- kome
 for a in "$@"; do
   case $a in
-  kome) # kome-tts の声 mio (Apache-2.0)
-    curl -fsSL -o build/models/kome-voice.bin https://raw.githubusercontent.com/satoru-net/kome-tts/6025327e574325dda3394d908d334de88925778c/voice/kome-voice.bin
-    echo "54121f3982e4a3922a81563ebfad1c95f1a728e2ad2831aeec6a66b084df7f9d  build/models/kome-voice.bin" > build/models/sum
-    if command -v sha256sum >/dev/null; then sha256sum -c build/models/sum; else shasum -a 256 -c build/models/sum; fi ;;
   tohoku) # 東北大学 伊藤・能勢研究室の HTS 用の声 (CC BY 4.0)
     [ -d build/models/tohoku-f01 ] || git clone -q https://github.com/icn-lab/htsvoice-tohoku-f01 build/models/tohoku-f01
     git -C build/models/tohoku-f01 checkout -q 8e3306021db135c265f5eda5f062dc489707ddf8 ;;

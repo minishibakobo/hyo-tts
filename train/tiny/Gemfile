@@ -1,0 +1,4 @@
+source "https://rubygems.org"
+gem "numo-narray-alt", "~> 0.12.1"
+gem "torobi", "0.2.1", path: "../../build/torobi"   # train/Rakefile が用意する
+gem "rb_sys", "~> 0.9", group: :build
