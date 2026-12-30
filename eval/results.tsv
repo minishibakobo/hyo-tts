@@ -13,5 +13,5 @@ awa	awa-tts 2 KB	2016	2.9	8,26
 awa	awa-tts 754 B	754	7.1	-8,16
 awa	awa-tts 500 B	500	20.7	10,4
 clean	1.4k-tohoku	1401	5.0	-10,16
-clean	2k-tohoku	1904	3.1	-10,16
+clean	tohoku-tiny	1904	3.1	-10,16
 clean	5k-tohoku	4458	2.2	10,22

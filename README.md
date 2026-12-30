@@ -10,13 +10,13 @@
 
 | 声 | 元の声 | 大きさ | 特徴 | ライセンス |
 | --- | --- | ---: | --- | --- |
-| [m-mio-net-5297](examples/m-mio-net-5297.wav?raw=true) | mio | 5.3 KB | 標準。迷ったらこれ。抑揚が下の声より元の声に近い | Apache-2.0 |
-| [h-mio-5k-wide](examples/h-mio-5k-wide.wav?raw=true) | mio | 5.5 KB | 標準とほぼ同じ声。ニューラルネットを使わず、抑揚も決定木で決める | Apache-2.0 |
-| [j-tohoku-5k-wide](examples/j-tohoku-5k-wide.wav?raw=true) | 東北大 | 4.9 KB | 東北大の 3 つの中で、いちばん聞き取りやすい | CC BY 4.0 |
-| [i-tohoku-2k-low-off](examples/i-tohoku-2k-low-off.wav?raw=true) | 東北大 | 2.2 KB | 小ささと聞き取りやすさの中間 | CC BY 4.0 |
-| [2k-tohoku](examples/2k-tohoku.wav?raw=true) | 東北大 | 1.9 KB | いちばん小さい。うるさい所では聞き取りにくい | CC BY 4.0 |
+| [mio](examples/mio.wav?raw=true) | mio | 5.3 KB | 標準。迷ったらこれ。抑揚が `mio-table` より元の声に近い | Apache-2.0 |
+| [mio-table](examples/mio-table.wav?raw=true) | mio | 5.5 KB | `mio` とほぼ同じ声。ニューラルネットを使わず、抑揚も決定木で決める | Apache-2.0 |
+| [tohoku](examples/tohoku.wav?raw=true) | 東北大 | 4.9 KB | 東北大の 3 つの中で、いちばん聞き取りやすい | CC BY 4.0 |
+| [tohoku-small](examples/tohoku-small.wav?raw=true) | 東北大 | 2.2 KB | 小ささと聞き取りやすさの中間 | CC BY 4.0 |
+| [tohoku-tiny](examples/tohoku-tiny.wav?raw=true) | 東北大 | 1.9 KB | いちばん小さい。うるさい所では聞き取りにくい | CC BY 4.0 |
 
-声のファイルは [voices/](voices) にあります。名前は、作っていた時の記号のままです。
+声のファイルは [voices/](voices) にあります。
 
 ## 鳴らす
 
@@ -26,7 +26,7 @@ C のコンパイラーがあれば動きます。
 git clone https://github.com/minishibakobo/hyo-tts
 cd hyo-tts
 cc -O2 -o player examples/player.c
-./player voices/m-mio-net-5297.hyo "キョ'ーワ/イ'イ/テ'ンキデスネ。" > out.wav
+./player voices/mio.hyo "キョ'ーワ/イ'イ/テ'ンキデスネ。" > out.wav
 afplay out.wav    # macOS の場合。Linux なら aplay out.wav
 ```
 
@@ -46,11 +46,11 @@ afplay out.wav    # macOS の場合。Linux なら aplay out.wav
 
 ### マイコン
 
-`src/` の `speak.c` `speak.h` `hyo.h` `kana.h` `tune.h` と、`voices/m-mio-net-5297.h` をプロジェクトに入れます。
+`src/` の `speak.c` `speak.h` `hyo.h` `kana.h` `tune.h` と、`voices/mio.h` をプロジェクトに入れます。
 
 ```c
 #include "speak.h"
-#include "m-mio-net-5297.h"
+#include "mio.h"
 
 static uint32_t work[HYO_SPEAK_WORDS];  // 約 9 KB。使う RAM はこれとスタックだけ
 
@@ -69,7 +69,7 @@ void talk(void) {
 
 clone した [examples/browser/index.html](examples/browser/index.html) をダブルクリックで開くと、声を選び、読みを打って鳴らせます。サーバーは要りません。
 
-自分のページには、`index.html` の中の `speak` と、同じフォルダの `files.js` (プログラムと 5 つの声が入っています) を持っていきます。`await speak("m-mio-net-5297.hyo", "読み")` が、16 kHz の音を `Float32Array` で返します。それを鳴らすコードも、`index.html` の終わりにあります。
+自分のページには、`index.html` の中の `speak` と、同じフォルダの `files.js` (プログラムと 5 つの声が入っています) を持っていきます。`await speak("mio.hyo", "読み")` が、16 kHz の音を `Float32Array` で返します。それを鳴らすコードも、`index.html` の終わりにあります。
 
 ## 声を作る
 
@@ -92,6 +92,4 @@ mio は、声の質を文章で指定して作られた合成の声です。次�
 
 ## ライセンス
 
-[Apache-2.0](LICENSE)
-
-名前に `tohoku` が付く声は [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+この repo は [Apache-2.0](LICENSE) です。名前に `tohoku` が付く声だけは [CC BY 4.0](LICENSES/CC-BY-4.0.txt) です。

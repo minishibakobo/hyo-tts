@@ -42,7 +42,7 @@
 
   const $ = (id) => document.getElementById(id);
   for (const name of Object.keys(FILES).filter((n) => n.endsWith(".hyo"))) $("voice").add(new Option(name.replace(".hyo", ""), name));
-  $("voice").value = "m-mio-net-5297.hyo";
+  $("voice").value = "mio.hyo";
   let audio;
   $("form").onsubmit = async (event) => {
     event.preventDefault();

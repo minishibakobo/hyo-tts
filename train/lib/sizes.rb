@@ -23,7 +23,7 @@ WHOLES = {
   "s" => { tone: 160, time: 40, pitch: 40, voiced: 32, hiss: 8, long: 24, short: 10, depth: 5, loud: 4 }
 }.freeze
 
-# 聴き比べに出した声の名前。ここに無い組は「大きさ-木の名前」のまま
+# voices/ に置く声の名前。ここに無い組は「大きさ-木の名前」のまま
 NAMES = {
-  "5k-clear-part" => "h-mio-5k-wide", "2k-clear-tohoku" => "i-tohoku-2k-low-off", "5k-clear-tohoku" => "j-tohoku-5k-wide"
+  "5k-clear-part" => "mio-table", "2k-clear-tohoku" => "tohoku-small", "5k-clear-tohoku" => "tohoku", "2k-tohoku" => "tohoku-tiny"
 }.freeze

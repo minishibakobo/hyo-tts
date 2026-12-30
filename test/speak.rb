@@ -5,7 +5,7 @@
 require "open3"
 Encoding.default_external = "UTF-8"
 Dir.chdir(File.expand_path("..", __dir__))
-voices = ARGV.empty? ? %w[m-mio-net-5297 h-mio-5k-wide i-tohoku-2k-low-off].map { "voices/#{_1}.hyo" } : ARGV
+voices = ARGV.empty? ? %w[mio mio-table tohoku-small].map { "voices/#{_1}.hyo" } : ARGV
 Dir.mkdir("build") unless Dir.exist?("build")
 system("cc", "-O2", "-o", "build/player", "examples/player.c", exception: true)
 system("cc", "-O2", "-Wall", "-Wextra", "-o", "build/speak", "test/speak.c", "src/speak.c", exception: true)

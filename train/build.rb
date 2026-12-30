@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# 育てた木から声ファイル (算術符号で詰めた HYO3) を作る。使い方: ruby train/build.rb 大きさ 木の名前...   ->  voices/大きさ-木の名前.hyo (聴き比べに出した声は lib/sizes.rb の NAMES の名前)
+# 育てた木から声ファイル (算術符号で詰めた HYO3) を作る。使い方: ruby train/build.rb 大きさ 木の名前...   ->  voices/大きさ-木の名前.hyo (voices/ に置く声は lib/sizes.rb の NAMES の名前)
 # 大きさ 1k から 5k は、区間ごとに分ける木 (SPLIT=1 で育てた木) 用。x から s は、まとめ方を比べた時の、音素ごとに分ける木用。
 # x から s の葉の数は、基準の木 (base) を決めた数で止めた時の「ばらつきの減り」を求め、ほかの木も同じ減りで止めて決める。
 # まとめて要らなくなった枝は、その分だけ減る。

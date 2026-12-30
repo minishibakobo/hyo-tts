@@ -1,4 +1,4 @@
-/* voices/m-mio-net-5297.hyo から src/rom.c が作った。speak.h の hyo_speak_open に渡す */
+/* voices/mio.hyo から src/rom.c が作った。speak.h の hyo_speak_open に渡す */
 #include <stdint.h>
 static const uint8_t hyo_voice_data[9438] = {
   72,89,79,50,46,1,0,0,64,16,48,16,84,100,7,93,20,240,1,3,0,230,0,0,

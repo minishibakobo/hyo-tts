@@ -1,7 +1,6 @@
 /build/
 /player
 *.wav
-!/examples/m-mio-net-5297.wav
+!/examples/*.wav
 /voices/*.h
-!/voices/m-mio-net-5297.h
-!examples/*.wav
+!/voices/mio.h
