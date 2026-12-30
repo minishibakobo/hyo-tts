@@ -2,7 +2,7 @@
    入力は 1 行 1 文。行ごとに、標本の数か負の番号を stderr に出す。1 回に読む数は、行ごとに変える */
 #include <stdio.h>
 #include <string.h>
-#include "../speak.h"
+#include "../src/speak.h"
 
 int main(int argc, char **argv) {
   static uint8_t rom[1 << 20];
