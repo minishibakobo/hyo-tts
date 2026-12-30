@@ -1,45 +1,40 @@
-hyo-tts
+rubymiotts
 Copyright 2026 Toshiaki "bash" KOSHIBA
-Apache License 2.0 (LICENSE)。名前に tohoku が入る声ファイルと、それで作った音声だけは CC BY 4.0 です
-(examples/browser/files.js に入れた同じ声も)。
+Apache License 2.0 (LICENSE)
 
 ----------------------------------------------------------------------
-1. 名前に tohoku が入る声ファイルと音声
-
-HTS voice tohoku-f01 (neutral)
-Copyright (c) 2015 Intelligent Communication Network (Ito-Nose) Laboratory, Tohoku University.
-https://github.com/icn-lab/htsvoice-tohoku-f01
-CC BY 4.0、無保証 (LICENSES/CC-BY-4.0.txt、https://creativecommons.org/licenses/by/4.0/)
-変更: 例文を読ませた音を分析し、決定木と短い波形の表に作り替えました。
-
-----------------------------------------------------------------------
-2. 名前に mio が入る声ファイルと音声
+1. 声ファイル (voices/ の mio-nn と mio-hyo、examples/browser/files.js に入れた同じ声) と、それで作った音声
 
 - kome-tts (Apache License 2.0) https://github.com/satoru-net/kome-tts
-  変更: 声のモデルの出力を集計して、決定木と短い波形の表と、小さなニューラルネットに作り替えました。
-  mio-tiny は、声のモデルの出力を手本に、別の小さなニューラルネットを学習しました。
+  変更: 声のモデルの出力を手本に、mio-nn は別の小さなニューラルネットを学習しました。
+  mio-hyo は、出力を集計して、決定木と短い波形の表と、小さなニューラルネットに作り替えました。
 - mame-tts, Copyright 2026 shunmoridev (Apache License 2.0) https://github.com/shunmoridev/mame-tts
   kome-tts の声のモデルの形の元です。
 - chibi-tts, Copyright 2026 Sakasegawa (Apache License 2.0) https://github.com/simulacra-inc/chibi-tts
-  kome-tts がまねた声 mio の元です。
+  kome-tts がまねた声 mio の元です。mio という名前も、ここから来ています。
 - tiny-voca by Muhammed Nazeem (Apache License 2.0) https://github.com/n4ze3m/tiny-voca
   chibi-tts のコードの元です。
 - Irodori-TTS v4.1-Small と Semantic-DACVAE-Japanese-32dim by Aratako (MIT License)
   https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small
   chibi-tts が学習した合成音声の元です。
 - awa-tts, Copyright 2026 awa-tts contributors (Apache License 2.0) https://github.com/sizumita/awa-tts
-  mio-tiny の声の形と学習のしかたの元です。
+  mio-nn の声の形と学習のしかたの元です。
 
 ----------------------------------------------------------------------
-3. コードと文
+2. コードと文
 
+- src/nn.c: awa-tts, Copyright 2026 awa-tts contributors (Apache License 2.0)
+  https://github.com/sizumita/awa-tts の 16c41d5 の、声ファイルの読み方、ニューラルネットの計算、音の作り方に基づきます。
+  変更: C++ から C に書き直しました。1 文をまとめて計算する形から、決まった大きさのメモリで前から少しずつ計算する形にしました。
+  重みは 1 バイトの整数のまま使います。フーリエ変換、指数と三角関数、読みを音素に直す所は、この repo のものです。
+  音を重ねる間隔を広げ (パルスの側は 128 から 256 標本、雑音の側は 64 から 128 標本)、窓の形を合わせて変えました。
+  1 文ごとに音の大きさをそろえる代わりに、決まった倍率にしました。
+- train/nn/ の k2fn.rb、net.rb、train.rb、tinyvoice.rb: 同じ awa-tts の声の形、丸め方、学習のしかたを、Ruby と Torobi で書き直しました。
+- train/nn/ の tinyvoice.rb、vocoder.rb: kome-tts、mame-tts、chibi-tts、tiny-voca の声の読み方、計算、
+  音の作り方を Ruby で書き直しました (Apache License 2.0)。
+- train/nn/sentences.txt: 多くは awa-tts-esp32, Copyright 2026 Kyosuke Inoue (Apache License 2.0) の例文を選び、読みと言葉を直しました。
+  https://github.com/kyoro/awa-tts-esp32 の tools/lines.txt と tools/kana.txt
 - train/lib/teacher.rb: kome-tts、mame-tts、chibi-tts の計算を Ruby で書き直しました (Apache License 2.0)。
 - train/lib/phones.rb、src/kana.h: chibi-tts の音素の並びと無声化の規則を、Ruby と C で書き直しました (Apache License 2.0)。
-- train/tiny/ の k2fn.rb、net.rb、train.rb、tinyvoice.rb: awa-tts, Copyright 2026 awa-tts contributors (Apache License 2.0)
-  https://github.com/sizumita/awa-tts の声の形、丸め方、学習のしかたを、Ruby と Torobi で書き直しました。
-- train/tiny/ の tinyvoice.rb、vocoder.rb: kome-tts、mame-tts、chibi-tts、tiny-voca の声の読み方、計算、
-  音の作り方を Ruby で書き直しました (Apache License 2.0)。
-- train/tiny/sentences.txt: 多くは awa-tts-esp32, Copyright 2026 Kyosuke Inoue (Apache License 2.0) の例文を選び、読みと言葉を直しました。
-  https://github.com/kyoro/awa-tts-esp32 の tools/lines.txt と tools/kana.txt
 - train/readings.tsv: 文は chibi-tts の例文集 (CC0 1.0、LICENSES/CC0-1.0.txt)、読みとアクセントは
   Open JTalk と naist-jdic、UniDic-CSJ (BSD 3 条項) https://open-jtalk.sourceforge.net/ で付けました。

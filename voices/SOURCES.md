@@ -9,10 +9,10 @@
 | もの | 作者 | ライセンス |
 | --- | --- | --- |
 | [Irodori-TTS v4.1-Small](https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small) と [Semantic-DACVAE-Japanese-32dim](https://huggingface.co/Aratako/Semantic-DACVAE-Japanese-32dim) | Aratako | MIT |
-| [chibi-tts](https://github.com/simulacra-inc/chibi-tts) 3434ee5 の mio。文章で声の質を指定して作った、合成の声 | Sakasegawa (simulacra-inc) | Apache-2.0 |
+| [chibi-tts](https://github.com/simulacra-inc/chibi-tts) 3434ee5 の mio。文章で声の質を指定して作った、合成の声。mio という名前の元 | Sakasegawa (simulacra-inc) | Apache-2.0 |
 | [kome-tts](https://github.com/satoru-net/kome-tts) 6025327 の `voice/kome-voice.bin`。モデルの形は [mame-tts](https://github.com/shunmoridev/mame-tts) f44c29d (shunmoridev、Apache-2.0) と同じ | satorunet | Apache-2.0 |
 
-`mio` と `mio-table` は kome-tts の声を分析した表と決定木、`mio-tiny` は kome-tts の声を手本に、[awa-tts](https://github.com/sizumita/awa-tts) (sizumita、Apache-2.0) と同じ形で学習したモデルです。
+`mio-hyo` は kome-tts の声を分析した表と決定木、`mio-nn` は kome-tts の声を手本に、[awa-tts](https://github.com/sizumita/awa-tts) (sizumita、Apache-2.0) と同じ形で学習したモデルです。
 
 **Irodori-TTS が学習した録音の出どころと、声の人の同意は分かりませんでした。** 探した所は次のとおりです。
 
@@ -25,10 +25,6 @@
 
 Semantic-DACVAE の元の [facebook/dacvae-watermarked](https://huggingface.co/facebook/dacvae-watermarked) は、ライセンスの表記が Apache-2.0 と SAM License で食い違っています。
 
-## 東北大学の声
-
-[HTS voice tohoku-f01](https://github.com/icn-lab/htsvoice-tohoku-f01) 8e33060 の neutral です。東北大学 伊藤・能勢研究室が、女性 1 人の声から作って CC BY 4.0 で配っています。声の人の同意については書かれていません。
-
 ## 作る時と測る時に使ったもの
 
 この repo に入っているのは、chibi-tts と awa-tts-esp32 の例文と、その読みだけです。
@@ -36,21 +32,18 @@ Semantic-DACVAE の元の [facebook/dacvae-watermarked](https://huggingface.co/f
 | もの | ライセンス | 使い道 |
 | --- | --- | --- |
 | chibi-tts の例文集 `src/chibi_tts/corpus/` | CC0 1.0 | 元の声に読ませる文と、測る文 |
-| [Open JTalk](https://open-jtalk.sourceforge.net/) 1.11、naist-jdic、UniDic-CSJ | BSD 3 条項 | 読みとアクセント、tohoku-f01 の再生 |
+| [Open JTalk](https://open-jtalk.sourceforge.net/) 1.11、naist-jdic、UniDic-CSJ | BSD 3 条項 | 読みとアクセント |
 | HTS voice nitech_jp_atr503_m001 | CC BY 3.0 | 読みを付ける時に Open JTalk を動かす |
-| [WORLD](https://github.com/mmorise/World) c794856 | 修正 BSD | 録音の分析 |
-| [Julius](https://github.com/julius-speech/julius) 1604011 | BSD 3 条項 | 音素の境目探し |
-| [segmentation-kit](https://github.com/julius-speech/segmentation-kit) e0e8bba | MIT | 音素の境目探し |
 | [numo-narray-alt](https://github.com/yoshoku/numo-narray-alt) 0.12.1 | BSD 3 条項 | 計算 |
-| [awa-tts-esp32](https://github.com/kyoro/awa-tts-esp32) 9cce758 の例文 `tools/lines.txt`、`tools/kana.txt` | Apache-2.0 | `mio-tiny` の学習で読ませる文の多く。読みと言葉を直した。残りは、あいさつや早口言葉などのありふれた短い文 |
-| [Torobi](https://github.com/takahashim/torobi) 0.2.1 | MIT | `mio-tiny` の学習。取ってきて手元で組む |
+| [awa-tts-esp32](https://github.com/kyoro/awa-tts-esp32) 9cce758 の例文 `tools/lines.txt`、`tools/kana.txt` | Apache-2.0 | `mio-nn` の学習で読ませる文の多く。読みと言葉を直した。残りは、あいさつや早口言葉などのありふれた短い文 |
+| [Torobi](https://github.com/takahashim/torobi) 0.2.1 | MIT | `mio-nn` の学習。取ってきて手元で組む |
 | [MLX](https://github.com/ml-explore/mlx) 0.32.4、mlx-c | MIT | Torobi の中の計算 |
 | [reazonspeech-k2-v2](https://huggingface.co/reazon-research/reazonspeech-k2-v2) と [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Apache-2.0 | 聞き取りの採点 |
-| [awa-tts](https://github.com/sizumita/awa-tts) cb7086c | Apache-2.0 | 比べる相手 |
+| [awa-tts](https://github.com/sizumita/awa-tts) 16c41d5 | Apache-2.0 | `mio-nn` を鳴らすコードの元と、比べる相手 |
 
 ## 考え方を学んだもの
 
-声を作るコードやデータには使っていません。awa-tts だけは、`mio-tiny` で、形と学習のしかたを書き直して使っています ([NOTICE](../NOTICE))。
+声を作るコードやデータには使っていません。awa-tts だけは、`mio-nn` で、形、学習のしかた、鳴らす計算を書き直して使っています ([NOTICE](../NOTICE))。
 
 - [Koyori-TTS Zero](https://github.com/yossy79/Koyori-TTS-Zero) の設計資料: 決定木で表を引き、周期の波形と息の波形を重ねる作り。
 - [awa-tts](https://github.com/sizumita/awa-tts) の README: 算術符号と、短く書ける値を選ぶこと。

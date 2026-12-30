@@ -1,7 +1,7 @@
 # frozen_string_literal: true
-# mio の声と、約 2 KB の声を、最初から作る。使い方: cd train && rake   (何があるかは rake -T)
+# mio-nn と mio-hyo を、最初から作る。使い方: cd train && rake   (何があるかは rake -T)
 # できた物は build/ に置き、同梱の voices/ と examples/ は書き換えない。Ruby 4.1 と C のコンパイラーが要る。
-# 約 2 KB の声を作れるのは Apple Silicon の Mac だけで、Rust も要る。
+# mio-nn を作れるのは Apple Silicon の Mac だけで、Rust も要る。mio-hyo は Mac でも Linux でも作れる。
 # もうある物は作り直さない。途中で止まっても、もう一度 rake すれば続きの段から進む。記録は build/log/ に残る。
 # できた物は、別の名前で書き終えてから本当の名前に変える。書きかけを「できた」と見なさないため。
 BREW = "/opt/homebrew/opt/ruby/bin"
@@ -20,7 +20,7 @@ ENV["BUNDLE_PATH"] ||= File.expand_path("../build/bundle", __dir__)
 Dir.chdir(File.expand_path("..", __dir__))
 LOG = "build/log"
 TOROBI = "build/torobi"
-TINY_GEMS = "train/tiny/Gemfile"
+NN_GEMS = "train/nn/Gemfile"
 KOME_FILE = "build/models/kome-voice.bin"
 KOME = "https://raw.githubusercontent.com/satoru-net/kome-tts/6025327e574325dda3394d908d334de88925778c/voice/kome-voice.bin"
 KOME_SHA = "54121f3982e4a3922a81563ebfad1c95f1a728e2ad2831aeec6a66b084df7f9d"
@@ -53,9 +53,9 @@ def finish(path)
 end
 
 # --- 道具: Torobi を Ruby 4.1 で組む -----------------------------------------
-file "#{TOROBI}/torobi.gemspec" => "train/tiny/source/Gemfile" do
+file "#{TOROBI}/torobi.gemspec" => "train/nn/source/Gemfile" do
   step("torobi-fetch") do |log|
-    run(log, "env", "BUNDLE_CACHE_PATH=#{File.expand_path("build/gems")}", "bundle", "cache", "--no-install", dir: "train/tiny/source", gemfile: "train/tiny/source/Gemfile")
+    run(log, "env", "BUNDLE_CACHE_PATH=#{File.expand_path("build/gems")}", "bundle", "cache", "--no-install", dir: "train/nn/source", gemfile: "train/nn/source/Gemfile")
     finish(TOROBI) do |tmp|
       package = Gem::Package.new("build/gems/torobi-0.2.1.gem")
       package.extract_files(tmp)
@@ -73,23 +73,23 @@ file "#{TOROBI}/torobi.gemspec" => "train/tiny/source/Gemfile" do
   end
 end
 
-file "build/tiny/bundled" => [TINY_GEMS, "#{TOROBI}/torobi.gemspec"] do |t|
+file "build/nn/bundled" => [NN_GEMS, "#{TOROBI}/torobi.gemspec"] do |t|
   step("bundle") do |log|
     FileUtils.mkdir_p(File.dirname(t.name))
-    run(log, "bundle", "install", gemfile: TINY_GEMS)
+    run(log, "bundle", "install", gemfile: NN_GEMS)
   end
   touch t.name, verbose: false
 end
 
-file "#{TOROBI}/lib/torobi/torobi.bundle" => "build/tiny/bundled" do |t|
+file "#{TOROBI}/lib/torobi/torobi.bundle" => "build/nn/bundled" do |t|
   step("torobi-build") do |log|
     # 部品の magnus 0.8.2 は Ruby 4.1 で組めないので 0.8.5 に上げる。Torobi のコードは変えない
     run(log, "cargo", "update", "-p", "magnus", "--precise", "0.8.5", dir: TOROBI)
     built = File.expand_path("#{TOROBI}/built")
     ext = "#{TOROBI}/ext/torobi"
-    run(log, "bundle", "exec", "ruby", "extconf.rb", dir: ext, gemfile: TINY_GEMS)
-    run(log, "bundle", "exec", "make", dir: ext, gemfile: TINY_GEMS)
-    run(log, "bundle", "exec", "make", "install", "RUBYARCHDIR=#{built}", dir: ext, gemfile: TINY_GEMS)
+    run(log, "bundle", "exec", "ruby", "extconf.rb", dir: ext, gemfile: NN_GEMS)
+    run(log, "bundle", "exec", "make", dir: ext, gemfile: NN_GEMS)
+    run(log, "bundle", "exec", "make", "install", "RUBYARCHDIR=#{built}", dir: ext, gemfile: NN_GEMS)
     %w[mlx.metallib torobi.bundle].each { File.rename("#{built}/#{_1}", "#{File.dirname(t.name)}/#{_1}") }
     touch t.name, verbose: false
   end
@@ -110,65 +110,64 @@ file KOME_FILE do |t|
   end
 end
 
-# --- 約 2 KB の声。Torobi で学習する。Mac では中の MLX が GPU で計算する --------
-TINY = "build/voices/tiny.k2fn"
-VAL = "build/tiny/val.safetensors"
-CHECK = "build/tiny/check.txt"
-def tiny(log, *cmd) run(log, "bundle", "exec", "ruby", *cmd, gemfile: TINY_GEMS) end
+# --- mio-nn。Torobi で学習する。Mac では中の MLX が GPU で計算する --------
+NN = "build/voices/mio-nn.k2fn"
+VAL = "build/nn/val.safetensors"
+CHECK = "build/nn/check.txt"
+def nn(log, *cmd) run(log, "bundle", "exec", "ruby", *cmd, gemfile: NN_GEMS) end
 
-file VAL => [KOME_FILE, "train/tiny/data.rb", "train/tiny/sentences.txt", "#{TOROBI}/lib/torobi/torobi.bundle"] do
-  step("tiny-data") { |log| tiny(log, "train/tiny/data.rb") }
+file VAL => [KOME_FILE, "train/nn/data.rb", "train/nn/sentences.txt", "#{TOROBI}/lib/torobi/torobi.bundle"] do
+  step("nn-data") { |log| nn(log, "train/nn/data.rb") }
 end
-file TINY => [VAL, *%w[train net k2fn tinyvoice].map { "train/tiny/#{_1}.rb" }] do |t|
-  step("tiny-train") { |log| finish(t.name) { |tmp| tiny(log, "train/tiny/train.rb", "6000", tmp) } }
+file NN => [VAL, *%w[train net k2fn tinyvoice].map { "train/nn/#{_1}.rb" }] do |t|
+  step("nn-train") { |log| finish(t.name) { |tmp| nn(log, "train/nn/train.rb", "6000", tmp) } }
 end
-file CHECK => [TINY, "train/tiny/check.rb"] do |t|
-  step("tiny-check") { finish(t.name) { |tmp| tiny(tmp, "train/tiny/check.rb", TINY, "build/tiny/check") } }
+file CHECK => [NN, "train/nn/check.rb"] do |t|
+  step("nn-check") { finish(t.name) { |tmp| nn(tmp, "train/nn/check.rb", NN, "build/nn/check") } }
 end
 
-# --- mio の声。表と決定木、抑揚だけ小さなニューラルネット。計算が小さいので CPU で学習する ---
-UNITS = "build/units-base.bin"
-TREES = "build/trees/part-plain.trees"
-MIO = "build/voices/mio.hyo"
-TABLE = "build/voices/mio-table.hyo"
+# --- mio-hyo。表と決定木、抑揚だけ小さなニューラルネット。計算が小さいので CPU で学習する ---
+UNITS = "build/hyo/units.bin"
+TREES = "build/hyo/mio.trees"
+HYO = "build/voices/mio-hyo.hyo"
+def hyo(log, *cmd) = run(log, "bundle", "exec", "ruby", *cmd)
 
-file UNITS => [KOME_FILE, "train/collect.rb", "train/readings.tsv"] do
-  step("mio-units") do |log|
+file "build/hyo/bundled" => "train/Gemfile" do |t|
+  step("hyo-bundle") do |log|
+    FileUtils.mkdir_p(File.dirname(t.name))
     run(log, "bundle", "install")
-    run(log, "bundle", "exec", "ruby", "train/collect.rb", "base")
   end
+  touch t.name, verbose: false
 end
-# part-plain が似た音をまとめない木。part は、まとめる木
-file TREES => [UNITS, "train/train.rb"] do
-  step("mio-trees") { |log| run(log, "env", "SPLIT=1", "LEAVES=1500", "bundle", "exec", "ruby", "train/train.rb", "part=base:same", "part-plain=base:base") }
+file UNITS => ["build/hyo/bundled", KOME_FILE, "train/hyo/collect.rb", "train/readings.tsv"] do
+  step("hyo-units") { |log| hyo(log, "train/hyo/collect.rb") }
 end
-file TABLE => [TREES, "train/build.rb"] do
-  step("mio-table") { |log| run(log, "env", "OUT=build/voices", "bundle", "exec", "ruby", "train/build.rb", "5k-clear", "part") }
+file TREES => [UNITS, "train/hyo/trees.rb"] do
+  step("hyo-trees") { |log| hyo(log, "train/hyo/trees.rb") }
 end
-# 抑揚だけを小さなニューラルネットに替えた版
-file MIO => [TREES, "train/tune.rb", "train/tune.c"] do
-  step("mio-pitch") { |log| run(log, "env", "OUT=build/voices", "bundle", "exec", "ruby", "train/tune.rb", "base", "part", "mio=4,3") }
+file HYO => [TREES, "train/hyo/tune.rb", "train/hyo/tune.c"] do
+  step("hyo-tune") { |log| hyo(log, "train/hyo/tune.rb", HYO) }
 end
 
 namespace :voice do
-  desc "約 2 KB の声を作り、教師と比べる"
-  task tiny: CHECK do
+  desc "mio-nn を作り、教師と比べる"
+  task nn: CHECK do
     puts File.readlines(CHECK, chomp: true, encoding: "UTF-8")
   end
 
-  desc "mio と mio-table の声を作る"
-  task mio: [TABLE, MIO] do
-    [TABLE, MIO].each { puts "#{_1}: #{File.size(_1)} バイト" }
+  desc "mio-hyo を作る"
+  task hyo: HYO do
+    puts "#{HYO}: #{File.size(HYO)} バイト"
   end
 end
 
 # --- 聴くための音 ------------------------------------------------------------
-WAVS = %w[teacher tiny mio].map { "build/sounds/#{_1}.wav" }
+WAVS = %w[teacher mio-nn mio-hyo].map { "build/sounds/#{_1}.wav" }
 WAVS.each do |wav|
-  file wav => [TINY, MIO, "train/sounds.rb"] do
+  file wav => [NN, HYO, "train/sounds.rb"] do
     step("sounds") do |log|
       FileUtils.rm_rf("build/sounds.part")
-      tiny(log, "train/sounds.rb", "build/sounds.part", TINY, MIO)
+      nn(log, "train/sounds.rb", "build/sounds.part", NN, HYO)
       FileUtils.mkdir_p("build/sounds")
       WAVS.each { File.rename("build/sounds.part/#{File.basename(_1)}", _1) }
       Dir.rmdir("build/sounds.part")
@@ -180,7 +179,7 @@ desc "教師と 2 つの声で、同じ 4 文の WAV を作る (鳴らさない)
 task sounds: WAVS
 
 desc "道具の用意から、声と音まで全部"
-task default: %w[voice:tiny voice:mio sounds] do
+task default: %w[voice:nn voice:hyo sounds] do
   rows = File.readlines("#{LOG}/time.tsv").map { _1.split("\t") }
   puts "これまでの段の合計 #{rows.sum { _1[1].to_f }.round} 秒。声は build/voices/、音は build/sounds/ にあります"
 end

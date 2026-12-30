@@ -1,16 +1,16 @@
 # frozen_string_literal: true
-# hyo-tts の聴き比べと同じ4文を、教師、約 2 KB の声、.hyo の声で WAV にする。鳴らしはしない。
-# 使い方 (repo の一番上で): ruby train/sounds.rb 出す場所 2KBの声.k2fn 声.hyo...
+# examples/ の見本と同じ文を、教師、mio-nn、mio-hyo の声で WAV にする。鳴らしはしない。
+# 使い方 (repo の一番上で): ruby train/sounds.rb 出す場所 mio-nn.k2fn mio-hyo.hyo
 require "fileutils"
 require "open3"
 require "tmpdir"
-require_relative "tiny/vocoder"
+require_relative "nn/vocoder"
 dir, small, *voices = ARGV
 require_relative "lib/teacher"
 require_relative "lib/phones"
 FileUtils.mkdir_p(dir)
 # 「おはようございます。今日はいい天気ですね。小さな表だけで話しています。写真を撮って、学校に傘を忘れました。」
-# hyo-tts の見本と同じく、4文を短い休み (_) でつないで一度に読ませる
+# 4文を短い休み (_) でつないで一度に読ませる
 TEXT = "オハヨーゴザイマ'ス_キョ'ーワ/イ'イ/テ'ンキデスネ_チーサ'ナ/ヒョ'ーダケデ/ハナシテイマ'ス_シャシンオ/ト'ッテ_ガッコーニ/カサオ/ワスレマ'シタ。"
 
 # いちばん大きい所を 0.7 にそろえて書く

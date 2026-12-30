@@ -1,0 +1,8 @@
+class MioTTS
+  type voice_t = :nn | :hyo
+
+  def self.new: (?voice_t voice) -> instance
+  def say: (String kana) -> Integer
+  def read: (?Integer count) -> String?
+  def rate: () -> Integer
+end
