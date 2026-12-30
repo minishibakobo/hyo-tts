@@ -1,0 +1,13 @@
+cache/
+models/
+trees/
+data/units-*.bin
+player
+out.wav
+tools/analyze
+tools/julius
+tools/julius-src/
+tools/World/
+tools/segmentation-kit/
+rom/*
+!rom/m-mio-net-5297.*

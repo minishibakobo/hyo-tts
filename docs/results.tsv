@@ -1,0 +1,17 @@
+組	版	バイト	音素の誤り%	図の字の位置
+now	1k-part	1024	7.5	8,-6
+now	1.4k-part	1444	4.6	
+now	2k-part	1997	3.9	12,-6
+now	3k-part	2915	3.0	8,-9
+now	5k-part	4973	2.3	10,-4
+first	x-base	30400	1.8	0,22
+first	l-same	12435	3.4	8,-8
+first	f-same	8252	4.6	-8,20
+first	m-same	4735	6.1	8,-8
+first	s-base	2602	9.6	8,-8
+awa	awa-tts 2 KB	2016	2.9	8,26
+awa	awa-tts 754 B	754	7.1	-8,16
+awa	awa-tts 500 B	500	20.7	10,4
+clean	1.4k-tohoku	1401	5.0	-10,16
+clean	2k-tohoku	1904	3.1	-10,16
+clean	5k-tohoku	4458	2.2	10,22

@@ -1,0 +1,54 @@
+hyo-tts
+Copyright 2026 Toshiaki "bash" KOSHIBA
+
+このソフトウェアは Apache License 2.0 で配布します。全文は LICENSE を見てください。
+ただし、名前に tohoku が入る声ファイルと音声は CC BY 4.0 です。配る時は、下の 1 の表示を付けてください。
+
+voices/、rom/、samples/ の声は、教師の声を集計して作った表と、それを鳴らした音です。
+このプロジェクトは非公式の派生物で、下の作者が作ったり認めたりしたものではありません。
+
+----------------------------------------------------------------------
+1. 名前に tohoku が入る声ファイルと音声
+
+HTS voice tohoku-f01 (neutral)
+Copyright (c) 2015 Intelligent Communication Network (Ito-Nose) Laboratory, Tohoku University.
+CC BY 4.0 (LICENSES/CC-BY-4.0.txt、https://creativecommons.org/licenses/by/4.0/)
+https://github.com/icn-lab/htsvoice-tohoku-f01
+変更: 例文を読ませた音を分析し、決定木と短い波形の表に作り替えました。
+
+----------------------------------------------------------------------
+2. 名前に mio が入る声ファイルと音声、rom/
+
+kome-tts の声 voice/kome-voice.bin が出す内部の値から作りました。kome-tts の声は chibi-tts の声 mio をまねて作られ、
+chibi-tts の声は Irodori-TTS の合成音声から作られています。
+
+- kome-tts (Apache License 2.0) https://github.com/satoru-net/kome-tts
+  変更: 声のモデルの出力を集計して、決定木と短い波形の表と、小さなニューラルネットに作り替えました。
+- mame-tts, Copyright 2026 shunmoridev (Apache License 2.0) https://github.com/shunmoridev/mame-tts
+  kome-tts の声のモデルの形の元です。
+- chibi-tts, Copyright 2026 Sakasegawa (Apache License 2.0) https://github.com/simulacra-inc/chibi-tts
+  声 mio の元です。
+- tiny-voca by Muhammed Nazeem (Apache License 2.0) https://github.com/n4ze3m/tiny-voca
+  chibi-tts の出発点です。
+- Irodori-TTS v4.1-Small と Semantic-DACVAE-Japanese-32dim by Aratako (MIT License)
+  https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small
+  chibi-tts の学習に使われた合成音声の元です。コードと重みは、この repo に入っていません。
+
+----------------------------------------------------------------------
+3. コードと文
+
+- lib/teacher.rb: kome-tts と mame-tts の声のモデルを読む計算と、chibi-tts の音を作る計算を、Ruby で書き直しました
+  (3 つとも Apache License 2.0)。
+- lib/phones.rb、kana.h: chibi-tts の音素の並びと無声化の規則を、Ruby と C で書き直しました (Apache License 2.0)。
+- data/readings.tsv: 文は chibi-tts の例文集 (CC0 1.0、LICENSES/CC0-1.0.txt) です。読みとアクセントは
+  Open JTalk と naist-jdic、UniDic-CSJ (BSD 3 条項) https://open-jtalk.sourceforge.net/ で付けました。
+  Open JTalk のコードと辞書は、この repo に入っていません。
+
+----------------------------------------------------------------------
+4. 考え方の参考 (中身は入っていません)
+
+- Koyori-TTS Zero の設計資料 docs/design.md (CC BY 4.0、yossy and Koyori-TTS Zero contributors)
+  https://github.com/yossy79/Koyori-TTS-Zero
+  コード、話者データ、生成音声は使っていません。
+- awa-tts (Apache License 2.0) https://github.com/sizumita/awa-tts
+  算術符号と、短く書ける値を選ぶ考え方を README から学びました。コードは写していません。
